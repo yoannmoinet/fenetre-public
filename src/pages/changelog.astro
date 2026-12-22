@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content } from '../content/changelog.md';
+---
+<Base title="Changelog" description="What changed in each version of Fenêtre.">
+    <article class="page">
+        <div class="wrap narrow">
+            <p class="eyebrow">Changelog</p>
+            <h1>What’s new in Fenêtre</h1>
+            <div class="log">
+                <Content />
+            </div>
+        </div>
+    </article>
+</Base>
+
+<style>
+    .page { padding: 80px 0 40px; }
+    .narrow { width: min(760px, 100% - 48px); }
+    h1 { font-size: clamp(40px, 6vw, 64px); margin: 14px 0 30px; }
+    .log :global(h1) { display: none; }
+    .log :global(h2) { font-size: 30px; margin: 56px 0 6px; padding-top: 30px; border-top: 1px solid var(--line); }
+    .log :global(h2:first-of-type) { border-top: 0; padding-top: 0; margin-top: 10px; }
+    .log :global(h3) { font-size: 15px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--coral); margin: 22px 0 8px; }
+    .log :global(p), .log :global(li) { color: var(--ink-2); }
+    .log :global(ul) { padding-left: 22px; display: grid; gap: 6px; margin: 8px 0; }
+    .log :global(code) { font-family: var(--mono); font-size: 0.88em; background: var(--paper-2); padding: 1px 6px; border-radius: 5px; }
+    .log :global(a) { color: var(--blue); }
+</style>

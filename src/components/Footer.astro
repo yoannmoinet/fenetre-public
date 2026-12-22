@@ -1,0 +1,34 @@
+---
+import { SITE } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+    <div class="wrap cols">
+        <div class="about">
+            <a class="brand" href="/"><img src="/media/icon-128.png" alt="" width="32" height="32"> Fenêtre</a>
+            <p>Your video, always on top. For {SITE.minMacOS} and later.</p>
+        </div>
+        <nav aria-label="Footer">
+            <a href="/compare/">Lite vs Pro</a>
+            <a href="/changelog/">Changelog</a>
+            <a href="/privacy/">Privacy</a>
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </nav>
+    </div>
+    <div class="wrap legal">
+        <span>© 2017–{year} {SITE.author}</span>
+        <span>Mac App Store is a service mark of Apple Inc.</span>
+    </div>
+</footer>
+
+<style>
+    .site-footer { border-top: 1px solid var(--line); padding: 56px 0 40px; background: var(--paper); }
+    .cols { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; margin-bottom: 10px; }
+    .brand img { border-radius: 8px; }
+    .about p { color: var(--ink-3); font-size: 16px; }
+    nav { display: flex; gap: 26px; flex-wrap: wrap; align-items: center; }
+    nav a { text-decoration: none; color: var(--ink-2); font-weight: 600; font-size: 16px; }
+    nav a:hover { color: var(--ink); }
+    .legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 36px; color: var(--ink-3); font-size: 14px; }
+</style>

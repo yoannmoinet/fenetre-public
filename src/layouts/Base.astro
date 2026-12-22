@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site.js';
+
+const { title, description = SITE.description, image = '/media/social.jpg' } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: your video, always on top`;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const imageUrl = new URL(image, SITE.url).href;
+---
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{fullTitle}</title>
+        <meta name="description" content={description}>
+        <link rel="canonical" href={canonical}>
+        <link rel="icon" type="image/png" sizes="32x32" href="/media/favicon-32.png">
+        <link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+        <link rel="preload" href="/fonts/sharpsans-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="/fonts/sharpsans-book.woff2" as="font" type="font/woff2" crossorigin>
+        <meta name="theme-color" content="#f8f6fc">
+        <meta name="apple-itunes-app" content="app-id=1286743037">
+        <meta name="google-site-verification" content="0JkB8LzgjXJi22AEDW9Pg03bRMSMQyg-dFfDugZZMB0">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content={SITE.name}>
+        <meta property="og:url" content={canonical}>
+        <meta property="og:title" content={fullTitle}>
+        <meta property="og:description" content={description}>
+        <meta property="og:image" content={imageUrl}>
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="A Fenêtre window floating a video above a code editor.">
+        <meta name="twitter:card" content="summary_large_image">
+    </head>
+    <body>
+        <Header />
+        <main id="main">
+            <slot />
+        </main>
+        <Footer />
+    </body>
+</html>

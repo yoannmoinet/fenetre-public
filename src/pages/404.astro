@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found">
+    <section class="nf">
+        <div class="wrap">
+            <p class="eyebrow">404</p>
+            <h1>This page went <span class="accent">click-through</span>.</h1>
+            <p class="lead">There is nothing here, but the home page is always on top.</p>
+            <a class="btn btn-primary" href="/">Back to the home page</a>
+        </div>
+    </section>
+</Base>
+
+<style>
+    .nf { padding: 140px 0; text-align: center; }
+    .nf .wrap { display: grid; gap: 22px; justify-items: center; }
+    h1 { font-size: clamp(40px, 6vw, 72px); }
+</style>

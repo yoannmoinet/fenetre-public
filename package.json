@@ -1,36 +1,25 @@
 {
-  "name": "fenetre_website",
-  "version": "0.0.1",
-  "description": "Fenêtre's website.",
+  "name": "fenetre-website",
+  "version": "1.0.0",
+  "description": "Website for Fenêtre, a stay-on-top window for your Mac.",
   "private": true,
-  "scripts": {
-    "start": "webpack-dev-server --config webpack.config.js",
-    "build": "webpack --config webpack.config.js",
-    "build:dev": "yarn run build --watch",
-    "lint": "eslint \"./src/**/*.js\" && stylelint \"./src/**/*.css\""
-  },
-  "repository": "https://gitlab.com/yoannmoinet/fenetre-public",
-  "keywords": [],
+  "type": "module",
+  "repository": "https://github.com/yoannmoinet/fenetre-public",
   "author": "Yoann Moinet",
   "license": "MIT",
-  "devDependencies": {
-    "aos": "^2.2.0",
-    "babel-core": "^6.26.0",
-    "babel-loader": "^7.1.2",
-    "babel-preset-env": "^1.6.0",
-    "css-loader": "^0.28.7",
-    "cssnano": "^3.10.0",
-    "eslint": "^4.7.2",
-    "extract-text-webpack-plugin": "^3.0.0",
-    "file-loader": "^0.11.2",
-    "postcss-cssnext": "^3.0.2",
-    "postcss-import": "^11.0.0",
-    "postcss-loader": "^2.0.6",
-    "style-loader": "^0.18.2",
-    "stylelint": "^8.1.1",
-    "url-loader": "^0.5.9",
-    "webpack": "^3.6.0",
-    "webpack-dev-server": "^2.8.2"
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync-changelog": "cp ../fenetre/CHANGELOG.md src/content/changelog.md"
   },
-  "dependencies": {}
+  "packageManager": "yarn@4.19.0",
+  "volta": {
+    "node": "26.15.1",
+    "yarn": "4.19.0"
+  },
+  "devDependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.2"
+  }
 }

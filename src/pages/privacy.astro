@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site.js';
+
+const updated = 'December 22, 2026';
+---
+<Base title="Privacy policy" description="What Fenêtre keeps on your Mac, and the optional anonymous diagnostics you can choose to send.">
+    <article class="page prose">
+        <div class="wrap narrow">
+            <p class="eyebrow">Privacy policy</p>
+            <h1>Your Mac, your business.</h1>
+            <p class="updated">Last updated {updated}. This policy covers Fenêtre and Fenêtre Lite for macOS, and this website.</p>
+
+            <div class="tldr">
+                <h2>The short version</h2>
+                <ul>
+                    <li>There is no account, and nothing you watch, read or open is ever sent to us.</li>
+                    <li>Fenêtre asks you once whether to send <b>anonymous error reports</b> and <b>anonymous usage statistics</b>. Until you answer, nothing is sent.</li>
+                    <li>Both are optional, both can be turned off in Settings › Privacy at any time, and the change applies immediately.</li>
+                    <li>We do not sell data, show ads, or track you across apps or websites.</li>
+                </ul>
+            </div>
+
+            <h2>What stays on your Mac</h2>
+            <p>Fenêtre has no servers of its own and no sign-in. Everything below is stored only on your Mac, inside the app’s sandbox:</p>
+            <ul>
+                <li>Your settings, window preferences and keyboard shortcuts.</li>
+                <li>In Fenêtre (Pro), your favorites and recently opened items.</li>
+                <li>Cookies and storage created by the websites you open in Fenêtre, kept separate from your web browser.</li>
+            </ul>
+            <p>Deleting the app removes this data.</p>
+
+            <h2>Websites and files you open</h2>
+            <p>When you open a web address, Fenêtre loads it directly from that website, the way a browser would. That website’s own privacy policy applies to what it collects. Local files are played or displayed on your Mac. Some video formats are converted on your Mac with a bundled copy of FFmpeg; files never leave your computer.</p>
+
+            <h2>The clipboard (Fenêtre Pro)</h2>
+            <p>Fenêtre (Pro) can open a link you just copied, with a keyboard shortcut. To do this it notices when the clipboard changes and checks whether it now contains a web address. Clipboard contents are used only on your Mac and are never sent anywhere. Fenêtre Lite does not read the clipboard.</p>
+
+            <h2>Optional diagnostics</h2>
+            <p>On first launch, Fenêtre asks whether to share two kinds of anonymous data. You can change both at any time in Settings › Privacy.</p>
+            <h3>Error reports</h3>
+            <p>If something breaks, Fenêtre can send a report so it can be fixed: the error message and where in Fenêtre’s code it happened, crash information, the app version, whether it is Lite or Pro, and your macOS version and Mac type.</p>
+            <h3>Usage statistics</h3>
+            <p>Fenêtre can also record which of its own screens and controls are used, for example that the Settings window was opened or the opacity control was used, and how long the app was in use. This helps decide what to improve.</p>
+            <h3>What is never included</h3>
+            <ul>
+                <li>Web addresses, page titles, file names and file paths are removed before anything is sent.</li>
+                <li>No screen recording or session replay, and no record of the text on screen.</li>
+                <li>No list of the network requests Fenêtre or the websites you open make.</li>
+                <li>No name, email address, advertising identifier or contacts.</li>
+            </ul>
+            <h3>Who processes it</h3>
+            <p>Diagnostics are sent to <a href="https://www.datadoghq.com/legal/privacy/">Datadog</a>, a monitoring service, and stored in its European Union region. Reports carry random identifiers that are not linked to you, your Apple account or your Mac’s serial number. Fenêtre is configured so that Datadog does not keep your IP address or work out your location from it. The data is used only to fix bugs and improve Fenêtre, and is deleted automatically after a limited time.</p>
+
+            <h2>The Mac App Store</h2>
+            <p>Fenêtre is distributed through the Mac App Store. Apple handles downloads, purchases and payments under the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>. If you chose to share analytics with app developers in macOS, Apple may also provide anonymous crash reports. We never see your payment details or Apple ID.</p>
+
+            <h2>This website</h2>
+            <p>getfenet.re is a static website hosted on GitHub Pages. It uses no cookies, no analytics and no third-party trackers. GitHub may log technical information such as IP addresses for security, as described in the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. The video on the home page is served from this site.</p>
+
+            <h2>Children</h2>
+            <p>Fenêtre does not knowingly collect personal information from anyone, including children.</p>
+
+            <h2>Your rights</h2>
+            <p>Because diagnostics are anonymous and not linked to you, we usually cannot single out your data. You can stop sending it at any time in Settings. For any question or request about your privacy, including under the GDPR or Canadian privacy law, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+            <h2>Changes</h2>
+            <p>If this policy changes, the new version will be posted here with a new date. If a change affects what Fenêtre sends, the app will ask you again.</p>
+
+            <h2>Contact</h2>
+            <p>Fenêtre is made by {SITE.author}, Ontario, Canada. <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        </div>
+    </article>
+</Base>
+
+<style>
+    .page { padding: 80px 0 40px; }
+    .narrow { width: min(760px, 100% - 48px); }
+    .prose h1 { font-size: clamp(40px, 6vw, 64px); margin: 14px 0 18px; }
+    .prose h2 { font-size: 28px; margin: 48px 0 14px; }
+    .prose h3 { font-size: 20px; margin: 26px 0 8px; }
+    .prose p, .prose li { color: var(--ink-2); }
+    .prose p + p { margin-top: 12px; }
+    .prose ul { padding-left: 22px; margin: 12px 0; display: grid; gap: 8px; }
+    .prose a { color: var(--blue); font-weight: 600; text-decoration-color: rgba(38, 34, 97, 0.3); text-underline-offset: 3px; }
+    .updated { color: var(--ink-3); font-size: 16px; }
+    .tldr { margin-top: 34px; background: var(--card); border-radius: var(--radius); padding: 28px 32px; box-shadow: var(--shadow); }
+    .tldr h2 { margin-top: 0; font-size: 22px; }
+    .tldr li { color: var(--ink); }
+</style>

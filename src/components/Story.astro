@@ -1,0 +1,359 @@
+---
+import icons from '../data/pill-icons.json';
+import '../styles/pill.css';
+
+const dd = icons.dropdown;
+const CODE = [
+    '<span class="k">import</span> { fetchConditions } <span class="k">from</span> <span class="s">\'./weather.js\'</span>;',
+    '',
+    '<span class="c">// Pick the best hiking window for the next three days.</span>',
+    '<span class="k">export async function</span> <span class="f">bestWindow</span>(trail) {',
+    '    <span class="k">const</span> days = <span class="k">await</span> <span class="f">fetchConditions</span>(trail.coords, { days: <span class="n">3</span> });',
+    '    <span class="k">return</span> days',
+    '        .<span class="f">flatMap</span>((day) =&gt; day.hours)',
+    '        .<span class="f">filter</span>((hour) =&gt; hour.rain &lt; <span class="n">0.2</span> &amp;&amp; hour.wind &lt; <span class="n">25</span>)',
+    '        .<span class="f">sort</span>((a, b) =&gt; <span class="f">score</span>(b) - <span class="f">score</span>(a))',
+    '        .<span class="f">slice</span>(<span class="n">0</span>, <span class="n">3</span>);',
+    '}',
+    '',
+    '<span class="k">const</span> <span class="f">score</span> = ({ temp, sun, wind }) =&gt;',
+    '    sun * <span class="n">2</span> - Math.<span class="f">abs</span>(temp - <span class="n">18</span>) - wind / <span class="n">10</span>;',
+    '',
+    '<span class="k">export const</span> <span class="p">LAKES</span> = [',
+    '    { name: <span class="s">\'Braies\'</span>, altitude: <span class="n" data-target>1496</span> },',
+    '    { name: <span class="s">\'Sorapis\'</span>, altitude: <span class="n">1925</span> },',
+    '    { name: <span class="s">\'Carezza\'</span>, altitude: <span class="n">1519</span> },',
+    '    { name: <span class="s">\'Misurina\'</span>, altitude: <span class="n">1754</span> },',
+    '];',
+    '',
+    '<span class="k">export const</span> <span class="f">forecastFor</span> = (lake) =&gt;',
+    '    <span class="f">bestWindow</span>({ coords: lake.coords });',
+    '',
+    '<span class="c">// Next: show the three best windows on the map.</span>',
+    '',
+    '<span class="k">export default</span> { bestWindow, forecastFor, <span class="p">LAKES</span> };'
+];
+// `len` is each step's share of the scroll, in viewport heights.
+const STEPS = [
+    { len: 1.1, title: 'It keeps disappearing', body: 'You are coding along with a tutorial. Every <kbd>⌘</kbd> <kbd>Tab</kbd> buries the video behind your editor.' },
+    { len: 1.3, title: 'Drop it on the menu bar', body: 'Drag the link onto Fenêtre’s menu bar icon. Video files, images and documents work too, and so does right-click › Services › Open in Fenêtre.' },
+    { len: 1, title: 'Now it stays on top', body: 'Switch apps as much as you like. Your video floats right where you put it.' },
+    { len: 1.2, title: 'Controls when you want them', body: 'Hover the window and the pill slides in from the top: close, hide, mute, favorites and more. Move away and it gets out of the way.' },
+    { len: 1.1, title: 'Fade it to see your work', body: 'Turn the opacity down and read your code right through the video.', pro: true },
+    { len: 1.4, title: 'Then click right through it', body: 'Click-through sends your clicks to the app behind. A see-through circle follows your cursor, and <kbd>⌥⇧C</kbd> turns it off.', pro: true },
+    { len: 1.8, title: 'Your turn', body: '', play: true }
+];
+const QUESTS = [
+    ['moved', 'Drag the window somewhere else'],
+    ['controls', 'Hover it to bring in the controls'],
+    ['faded', 'Fade it with the opacity slider'],
+    ['through', 'Turn on click-through, then click the code behind it'],
+    ['tray', 'Close it, then bring it back from the menu bar']
+];
+const totalLen = STEPS.reduce((n, s) => n + s.len, 0);
+---
+<section id="demo" class="story" aria-labelledby="story-title" style={`--story-len: ${totalLen}`} data-steps={JSON.stringify(STEPS.map((s) => s.len))}>
+    <h2 id="story-title" class="sr-only">See Fenêtre in action</h2>
+    <div class="story-pin">
+        <div class="wrap story-grid">
+            <div class="story-text">
+                <ol class="rail" aria-label="Steps">
+                    {STEPS.map((s, i) => <li><button type="button" data-goto={i} aria-label={`Step ${i + 1}: ${s.title}`}></button></li>)}
+                </ol>
+                <div class="steps">
+                    {STEPS.map((s, i) => (
+                        <div class={`step${s.play ? ' step-play' : ''}`} data-step={i}>
+                            <p class="step-num">{s.play ? 'Playground' : `${i + 1} / ${STEPS.length - 1}`}{s.pro && <span class="pro">Pro</span>}</p>
+                            <h3>{s.title}</h3>
+                            {s.body && <p class="step-body" set:html={s.body} />}
+                            {s.play && (
+                                <div class="quests">
+                                    <div class="progress" aria-hidden="true"><span data-progress></span></div>
+                                    <p class="quests-count"><b data-count>0</b> of {QUESTS.length} done</p>
+                                    <ol>
+                                        {QUESTS.map(([id, label]) => <li data-quest={id}><span class="tick" aria-hidden="true"></span><span>{label}</span></li>)}
+                                    </ol>
+                                    <div class="drops" role="group" aria-label="Open something else">
+                                        <span class="drops-label">Drop something else:</span>
+                                        <button type="button" class="drop-chip active" data-content="video">Lake Braies.mp4</button>
+                                        <button type="button" class="drop-chip" data-content="doc">README.md</button>
+                                        <button type="button" class="drop-chip" data-content="web">A web page</button>
+                                    </div>
+                                    <p class="quests-done" data-done hidden><b>Look at you, multitasking like a pro.</b></p>
+                                </div>
+                            )}
+                        </div>
+                    ))}
+                </div>
+                <p class="scroll-cue" aria-hidden="true">Scroll</p>
+            </div>
+
+            <div class="story-stage">
+                <div class="stage" data-stage>
+                    <div class="screen" data-screen>
+                        <div class="menubar">
+                            <span class="apple" aria-hidden="true"></span>
+                            <b data-appname>Browser</b><span>File</span><span>Edit</span><span>View</span><span class="hide-narrow">Window</span><span class="hide-narrow">Help</span>
+                            <button type="button" class="tray" data-tray aria-label="Fenêtre menu bar icon" tabindex="-1"><img src="/media/tray.png" alt="" width="18" height="18"></button>
+                            <span class="clock">Mon 10:42</span>
+                        </div>
+                        <div class="tray-tip" data-tray-tip>Click me to bring it back</div>
+
+                        <div class="editor" data-editor>
+                            <div class="chrome"><i></i><i></i><i></i><span>forecast.js · trail-map</span></div>
+                            <div class="editor-body">
+                                <div class="sidebar" aria-hidden="true">
+                                    <b>TRAIL-MAP</b><span>assets</span><span>src</span><span class="on">forecast.js</span><span>map.js</span><span>trails.json</span><span>README.md</span>
+                                </div>
+                                <pre class="code" data-code>{CODE.map((line, i) => <span class="line" data-line={i + 1}><span class="num">{i + 1}</span><span set:html={line || ' '} /></span>)}</pre>
+                            </div>
+                        </div>
+
+                        <div class="browser" data-browser>
+                            <div class="chrome"><i></i><i></i><i></i><span class="address" data-address>tutorials.example/trail-map/lakes</span></div>
+                            <div class="browser-body">
+                                <p class="b-title">Trail map, part 3: lakes at sunrise</p>
+                                <div class="b-video"><div class="lake"></div></div>
+                                <p class="b-meta">12 min · Pick the best hiking window for each lake</p>
+                            </div>
+                        </div>
+
+                        <div class="keys" data-keys aria-hidden="true"><kbd>⌘</kbd><kbd>Tab</kbd></div>
+                        <div class="url-chip" data-chip aria-hidden="true">🔗 tutorials.example/trail-map</div>
+
+                        <div class="fen" data-fen data-theme="dark" data-content="video" tabindex="-1" role="group" aria-label="Fenêtre window. Drag to move, or use the arrow keys.">
+                            <div class="fen-layer" data-layer>
+                                <div class="content content-video show" data-pane="video"><div class="lake"></div></div>
+                                <div class="content content-doc" data-pane="doc">
+                                    <div class="md-preview">
+                                        <h3>Trail map</h3>
+                                        <p>Pick the best hiking window for each lake in the Dolomites.</p>
+                                        <h4>Setup</h4>
+                                        <ol><li>Install the dependencies</li><li>Add your weather API key</li><li>Run the dev server</li></ol>
+                                        <pre><code>npm install
+npm run dev</code></pre>
+                                    </div>
+                                    <pre class="md-source"># Trail map
+
+Pick the best hiking window for each lake in the Dolomites.
+
+## Setup
+
+1. Install the dependencies
+2. Add your weather API key
+3. Run the dev server
+
+```sh
+npm install
+npm run dev
+```</pre>
+                                </div>
+                                <div class="content content-web" data-pane="web">
+                                    <div class="web-page">
+                                        <p class="web-kicker">Trail map · Part 3</p>
+                                        <h3>Lakes at sunrise</h3>
+                                        <div class="web-thumbs"><i></i><i></i><i></i></div>
+                                        <p>Braies is busiest after 9am. Start at the boathouse, walk the loop clockwise, and you will have the far shore to yourself.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pill-bar" data-pillbar>
+                                <div class="pill">
+                                    <button type="button" class="pill-close" data-act="close" aria-label="Close"></button>
+                                    <button type="button" class="action" data-act="clickthrough" title="Click-through" aria-label="Click-through" aria-pressed="false" set:html={icons.clickthrough} />
+                                    <button type="button" class="action" data-act="alpha" title="Opacity" aria-label="Opacity" aria-expanded="false" set:html={icons.alpha} />
+                                    <span class="pill-divider"></span>
+                                    <span class="pill-favicon" data-favicon set:html={icons.videoIcon} />
+                                    <span class="pill-title" data-title>Lake Braies.mp4</span>
+                                    <span class="pill-divider"></span>
+                                    <button type="button" class="action fav" data-act="favorite" title="Favorite" aria-label="Favorite" aria-pressed="false" set:html={icons.favorite} />
+                                    <button type="button" class="action pill-overflow" data-act="menu" title="Menu" aria-label="Menu" aria-expanded="false" set:html={icons.overflow} />
+                                </div>
+                                <div class="pill-opacity-bar" data-opacity-bar>
+                                    <input class="pill-opacity-slider" data-opacity type="range" min="0.1" max="1" step="0.01" value="1" aria-label="Window opacity">
+                                </div>
+                                <div class="pill-dropdown" data-menu role="menu">
+                                    <button type="button" class="pill-dropdown-item" role="menuitem" data-act="hide"><span class="pill-dropdown-icon" set:html={dd.hide.svg} /><span>Hide</span></button>
+                                    <button type="button" class="pill-dropdown-item when-media" role="menuitem" data-act="mute"><span class="pill-dropdown-icon" set:html={dd.mute.svg} /><span data-mute-label>Mute</span></button>
+                                    <button type="button" class="pill-dropdown-item when-doc" role="menuitem" data-act="markdown"><span class="pill-dropdown-icon" set:html={dd.markdown.svg} /><span data-md-label>Markdown Source</span></button>
+                                    <button type="button" class="pill-dropdown-item when-web" role="menuitem" data-act="refresh"><span class="pill-dropdown-icon" set:html={dd.refresh.svg} /><span>Refresh</span></button>
+                                    <span class="pill-dropdown-separator"></span>
+                                    <button type="button" class="pill-dropdown-item" role="menuitem" data-act="settings"><span class="pill-dropdown-icon" set:html={dd.settings.svg} /><span>Settings</span></button>
+                                </div>
+                            </div>
+
+                            <div class="ct-hint" data-ct-hint>Disable click-through with <kbd>⌥⇧C</kbd></div>
+                            <div class="resize" data-resize aria-hidden="true"></div>
+                        </div>
+
+                        <svg class="cursor" data-cursor viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path d="M5 3 L5 22 L10 17.5 L13.5 25 L17 23.5 L13.6 16.2 L20 16 Z" fill="#111" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                        <div class="ripple" data-ripple aria-hidden="true"></div>
+                        <div class="toast" data-toast role="status" aria-live="polite"></div>
+                    </div>
+                </div>
+                <div class="stage-foot" data-play-only>
+                    <button type="button" class="mini" data-ct-toggle aria-pressed="false">Click-through: <b data-ct-state>off</b> <kbd>⌥⇧C</kbd></button>
+                    <button type="button" class="mini" data-reset>Reset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style is:global>
+    .story { position: relative; height: calc(var(--story-len) * 100svh); }
+    .story-pin { position: sticky; top: 68px; height: calc(100svh - 68px); display: flex; align-items: center; overflow: hidden; }
+    .story-grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; align-items: center; width: min(1320px, 100% - 48px); }
+    .story-text { position: relative; min-height: 420px; display: flex; flex-direction: column; justify-content: center; }
+    .rail { list-style: none; margin: 0 0 26px; padding: 0; display: flex; gap: 8px; }
+    .rail button { width: 26px; height: 6px; border-radius: 3px; border: 0; padding: 0; background: var(--line); cursor: pointer; transition: background 200ms, width 200ms; }
+    .rail button.on { background: var(--coral); width: 40px; }
+    .rail button.past { background: rgba(234, 88, 93, 0.45); }
+    .steps { position: relative; min-height: 360px; }
+    .step { position: absolute; inset: 0 0 auto; opacity: 0; transform: translateY(24px); transition: opacity 350ms ease, transform 350ms ease; pointer-events: none; }
+    .step.on { opacity: 1; transform: none; pointer-events: auto; }
+    .step-num { font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--coral); display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .pro { font-size: 11px; letter-spacing: 0.06em; color: #fff; background: var(--gradient); padding: 3px 8px; border-radius: 6px; }
+    .step h3 { font-size: clamp(32px, 3.4vw, 46px); margin-bottom: 16px; }
+    .step-body { font-size: 19px; color: var(--ink-2); }
+    .scroll-cue { position: absolute; bottom: -40px; left: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); display: flex; align-items: center; gap: 8px; transition: opacity 300ms; }
+    .scroll-cue::after { content: ''; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); animation: cue 1.4s ease-in-out infinite; }
+    @keyframes cue { 50% { transform: translateY(4px) rotate(45deg); } }
+    .story.playing .scroll-cue, .story.past-start .scroll-cue { opacity: 0; }
+
+    .story-stage { position: relative; }
+    .stage { position: relative; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); background: #2c2580; }
+    .screen { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: var(--wallpaper); overflow: hidden; user-select: none; -webkit-user-select: none; }
+    .story:not(.playing) .screen, .story:not(.playing) .screen * { pointer-events: none !important; }
+    .story:not(.playing) .screen { cursor: default; }
+    .menubar { position: absolute; inset: 0 0 auto; height: 28px; display: flex; align-items: center; gap: 18px; padding: 0 16px; background: rgba(20, 16, 60, 0.35); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); color: #fff; font: 13px -apple-system, system-ui, sans-serif; z-index: 30; }
+    .menubar .apple { width: 12px; height: 14px; background: #fff; border-radius: 6px 6px 5px 5px; opacity: 0.95; }
+    .menubar .tray { margin-left: auto; width: 30px; height: 22px; border: 0; border-radius: 5px; background: transparent; display: grid; place-items: center; cursor: pointer; padding: 0; transition: background 150ms; }
+    .menubar .tray img { width: 18px; height: 18px; filter: invert(1); }
+    .menubar .tray.hot, .playing .menubar .tray:hover { background: rgba(255, 255, 255, 0.28); }
+    .menubar .tray.pulse { animation: tray-pulse 1.2s ease-in-out infinite; }
+    @keyframes tray-pulse { 50% { background: rgba(255, 255, 255, 0.35); box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.15); } }
+    .tray-tip { position: absolute; top: 38px; right: 70px; z-index: 31; background: #fff; color: var(--ink); font: 700 14px var(--font); padding: 8px 12px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); opacity: 0; transform: translateY(-6px); transition: opacity 200ms, transform 200ms; pointer-events: none; }
+    .tray-tip::before { content: ''; position: absolute; top: -6px; right: 20px; border: 6px solid transparent; border-top: 0; border-bottom-color: #fff; }
+    .tray-tip.show { opacity: 1; transform: none; }
+
+    .editor, .browser { position: absolute; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; }
+    .editor { background: #1d1f27; }
+    .browser { background: #f6f5f9; z-index: 5; }
+    .chrome { height: 32px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #262833; color: #8b8fa3; font: 12px -apple-system, system-ui, sans-serif; }
+    .browser .chrome { background: #e9e7ef; color: #555; }
+    .chrome i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; flex: none; }
+    .chrome i:nth-child(2) { background: #febc2e; }
+    .chrome i:nth-child(3) { background: #28c840; margin-right: 10px; }
+    .address { background: #fff; border-radius: 6px; padding: 3px 12px; flex: 0 1 60%; color: #444; }
+    .browser-body { padding: 18px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; color: #222; font: 13px -apple-system, system-ui, sans-serif; }
+    .b-title { font-size: 20px; font-weight: 700; }
+    .b-video { position: relative; flex: 1; border-radius: 8px; overflow: hidden; min-height: 0; }
+    .b-meta { color: #777; }
+    .editor-body { flex: 1; display: flex; min-height: 0; }
+    .sidebar { width: 140px; flex: none; background: #191b22; padding: 14px 0; display: flex; flex-direction: column; gap: 4px; font: 12px -apple-system, system-ui, sans-serif; color: #8b8fa3; }
+    .sidebar b { padding: 0 14px 4px; font-size: 11px; color: #c9cbd6; }
+    .sidebar span { padding: 2px 14px 2px 22px; }
+    .sidebar .on { background: rgba(234, 88, 93, 0.18); color: #fff; }
+    .code { margin: 0; padding: 12px 0; flex: 1; overflow: hidden; font: 13.5px/22px var(--mono); color: #d7dae0; user-select: text; -webkit-user-select: text; cursor: text; }
+    .code .line { display: block; padding-right: 16px; white-space: pre; }
+    .code .line.active { background: rgba(255, 255, 255, 0.07); box-shadow: inset 2px 0 0 var(--coral); }
+    .code .num { display: inline-block; width: 44px; padding-right: 16px; text-align: right; color: #5c6070; user-select: none; -webkit-user-select: none; }
+    .code .k { color: #f07ab4; } .code .s { color: #f5c26b; } .code .c { color: #6f7590; font-style: italic; } .code .f { color: #6fb7ff; } .code .n { color: #a8e07c; } .code .p { color: #c79bff; }
+    .code [data-target].selected { background: #3d5a8a; color: #fff; border-radius: 2px; }
+
+    .keys { position: absolute; left: 50%; top: 90px; transform: translateX(-50%); display: flex; gap: 12px; z-index: 35; opacity: 0; }
+    .keys kbd { font: 700 30px -apple-system, system-ui, sans-serif; color: #fff; background: rgba(20, 18, 50, 0.85); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.18); border-radius: 14px; padding: 10px 18px; min-width: 64px; text-align: center; }
+    .url-chip { position: absolute; left: 0; top: 0; z-index: 36; background: #fff; color: #3a3850; font: 15px -apple-system, system-ui, sans-serif; padding: 8px 14px; border-radius: 10px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); white-space: nowrap; display: none; transform-origin: 0 0; }
+    .cursor { position: absolute; left: 0; top: 0; z-index: 60; display: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35)); }
+    .ripple { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.9); z-index: 59; opacity: 0; }
+
+    .fen { position: absolute; z-index: 20; outline: none; touch-action: none; }
+    .playing .fen { cursor: grab; }
+    .fen.dragging { cursor: grabbing; }
+    .fen::before { content: ''; position: absolute; inset: 0; border-radius: 10px; box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.14); opacity: var(--shadow-o, 1); pointer-events: none; }
+    .fen:focus-visible::after { content: ''; position: absolute; inset: -4px; border-radius: 13px; box-shadow: 0 0 0 3px #a99cff; pointer-events: none; }
+    .fen.gone { display: none; }
+    .fen.clicked-through { pointer-events: none; }
+    .fen-layer { position: absolute; inset: 0; border-radius: 10px; overflow: hidden; background: #111; }
+    .content { position: absolute; inset: 0; display: none; }
+    .content.show { display: block; }
+    .lake { position: absolute; inset: -6%; background: url('/media/lake.webp') center / cover; animation: lake-pan 26s ease-in-out infinite alternate; }
+    @keyframes lake-pan { from { transform: scale(1.04) translateX(-3%); } to { transform: scale(1.14) translateX(3%); } }
+    .content-doc { background: #1e1e1e; color: #e6e6e6; overflow: hidden; }
+    .md-preview { padding: 46px 30px 20px; font: 14px/1.55 -apple-system, system-ui, sans-serif; }
+    .md-preview h3 { font: 700 24px -apple-system, system-ui, sans-serif; letter-spacing: 0; padding-bottom: 8px; border-bottom: 1px solid #3a3a3a; margin-bottom: 10px; }
+    .md-preview h4 { font-size: 17px; margin: 14px 0 6px; }
+    .md-preview ol { margin: 0; padding-left: 22px; }
+    .md-preview pre { background: #2a2a2a; border-radius: 6px; padding: 10px 12px; font: 12.5px var(--mono); margin-top: 10px; }
+    .md-source { display: none; margin: 0; padding: 46px 30px 20px; font: 13px/1.6 var(--mono); color: #cfd3dc; white-space: pre-wrap; }
+    .content-doc.source .md-preview { display: none; }
+    .content-doc.source .md-source { display: block; }
+    .content-web { background: #fbfaf7; color: #222; }
+    .web-page { padding: 46px 30px 20px; font: 14px/1.55 -apple-system, system-ui, sans-serif; }
+    .web-kicker { color: #c0553f; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .web-page h3 { font: 800 26px Georgia, serif; letter-spacing: 0; margin: 4px 0 12px; }
+    .web-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .web-thumbs i { aspect-ratio: 4 / 3; border-radius: 6px; background: url('/media/lake.webp') center / cover; }
+    .web-thumbs i:nth-child(2) { background-position: 20% 30%; filter: hue-rotate(-20deg); }
+    .web-thumbs i:nth-child(3) { background-position: 80% 60%; filter: saturate(1.3); }
+    .web-page.reloading { animation: reload 500ms; }
+    @keyframes reload { 30% { opacity: 0.2; } }
+    .story:not(.playing) .pill-bar { transition: none; }
+
+    .toast { position: absolute; left: 50%; bottom: 22px; transform: translate(-50%, 10px); z-index: 40; background: rgba(20, 18, 50, 0.85); color: #fff; font: 600 15px var(--font); padding: 10px 16px; border-radius: 12px; opacity: 0; transition: opacity 200ms, transform 200ms; pointer-events: none; white-space: nowrap; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .stage-foot { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; opacity: 0; visibility: hidden; transition: opacity 300ms, visibility 0s 300ms; }
+    .playing .stage-foot { opacity: 1; visibility: visible; transition-delay: 0s; }
+    .mini { font: 600 14px var(--font); color: var(--ink-2); background: var(--card); border: 0; border-radius: 10px; padding: 8px 12px; cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--line); display: inline-flex; gap: 6px; align-items: center; }
+    .mini[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--coral); color: var(--ink); }
+    .mini kbd { font-size: 12px; }
+
+    .quests { margin-top: 4px; }
+    .progress { height: 8px; border-radius: 4px; background: var(--paper-2); margin-bottom: 6px; overflow: hidden; }
+    .progress span { display: block; height: 100%; width: 0; background: var(--gradient); border-radius: 4px; transition: width 400ms cubic-bezier(0.3, 1.4, 0.6, 1); }
+    .quests-count { font-size: 14px; color: var(--ink-3); margin-bottom: 14px; }
+    .quests ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .quests li { display: flex; gap: 12px; font-size: 16px; line-height: 1.35; color: var(--ink-2); }
+    .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--line); display: grid; place-items: center; transition: background 200ms, box-shadow 200ms, transform 300ms cubic-bezier(0.3, 1.8, 0.5, 1); }
+    .quests li.done { color: var(--ink); }
+    .quests li.done span:last-child { text-decoration: line-through; text-decoration-color: rgba(234, 88, 93, 0.6); text-decoration-thickness: 2px; }
+    .quests li.done .tick { background: var(--coral); box-shadow: none; transform: scale(1.1); }
+    .quests li.done .tick::after { content: ''; width: 10px; height: 6px; border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: translateY(-1px) rotate(-45deg); }
+    .drops { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+    .drops-label { font-size: 14px; font-weight: 600; color: var(--ink-3); width: 100%; }
+    .drop-chip { font: 600 14px var(--font); color: var(--ink); background: var(--card); border: 0; border-radius: 999px; padding: 7px 12px; cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--line); transition: transform 150ms, box-shadow 150ms; }
+    .drop-chip:hover { transform: translateY(-1px); box-shadow: inset 0 0 0 1.5px var(--violet); }
+    .drop-chip.active { box-shadow: inset 0 0 0 2px var(--coral); }
+    .flying-chip { position: fixed; z-index: 200; pointer-events: none; font: 600 14px var(--font); background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 12px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3); white-space: nowrap; }
+    .quests-done { margin-top: 16px; padding: 12px 14px; border-radius: 14px; background: var(--paper-2); font-size: 15.5px; }
+    .confetti { position: fixed; z-index: 300; width: 10px; height: 10px; pointer-events: none; border-radius: 2px; }
+
+    @media (max-width: 960px) {
+        .story-pin { align-items: flex-start; padding-top: 12px; }
+        .story-grid { grid-template-columns: 1fr; gap: 14px; }
+        .story-stage { order: -1; }
+        .story-text { min-height: 0; }
+        .rail { margin-bottom: 10px; }
+        .steps { min-height: 210px; }
+        .step h3 { font-size: 26px; margin-bottom: 8px; }
+        .step-body { font-size: 16px; }
+        .step-num { margin-bottom: 6px; font-size: 12px; }
+        .scroll-cue { display: none; }
+        .quests li { font-size: 15px; }
+        .quests li:not(.next) { display: none; }
+        .quests li.next::before { content: 'Next:'; font-weight: 800; color: var(--coral); margin-right: -4px; }
+        .quests ol { gap: 6px; }
+        .drops { margin-top: 10px; }
+        .stage-foot { margin-top: 8px; }
+    }
+    @media (max-width: 600px) { .hide-narrow { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .lake { animation: none; } .step { transition: none; } }
+</style>
+
+<script>
+    import { initStory } from '../scripts/story.js';
+    initStory(document.querySelector('.story'));
+</script>
