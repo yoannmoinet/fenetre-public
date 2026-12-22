@@ -4,7 +4,7 @@ export const SITE = {
     url: 'https://getfenet.re',
     tagline: 'Party in the front, business in the back.',
     description: 'Fenêtre floats a video, a web page or a document in a window that stays above everything else on your Mac.',
-    // TODO(yoann): confirm the contact address before deploying.
+    // Only ever rendered through components/Email.astro, which keeps it out of the HTML.
     email: 'hello@getfenet.re',
     proUrl: 'https://apps.apple.com/app/fen%C3%AAtre/id1286743037',
     liteUrl: 'https://apps.apple.com/app/fen%C3%AAtre-lite/id1288451627',

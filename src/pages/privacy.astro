@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site.js';
+import Email from '../components/Email.astro';
 
 const updated = 'December 22, 2026';
 ---
@@ -50,7 +51,7 @@ const updated = 'December 22, 2026';
                 <li>No name, email address, advertising identifier or contacts.</li>
             </ul>
             <h3>Who processes it</h3>
-            <p>Diagnostics are sent to <a href="https://www.datadoghq.com/legal/privacy/">Datadog</a>, a monitoring service, and stored in its European Union region. Reports carry random identifiers that are not linked to you, your Apple account or your Mac’s serial number. Fenêtre is configured so that Datadog does not keep your IP address or work out your location from it. The data is used only to fix bugs and improve Fenêtre, and is deleted automatically after a limited time.</p>
+            <p>Diagnostics are sent to <a href="https://www.datadoghq.com/legal/privacy/">Datadog</a>, a monitoring service, and stored in its European Union region. Reports carry random identifiers that are not linked to you, your Apple account or your Mac’s serial number. Fenêtre is configured so that Datadog does not keep your IP address or work out your location from it. The data is used only to fix bugs and improve Fenêtre. Datadog deletes individual reports after 30 days. Errors are also grouped into issues so recurring problems can be tracked; those groups contain no personal information and are kept for up to a year after the problem last occurs.</p>
 
             <h2>The Mac App Store</h2>
             <p>Fenêtre is distributed through the Mac App Store. Apple handles downloads, purchases and payments under the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>. If you chose to share analytics with app developers in macOS, Apple may also provide anonymous crash reports. We never see your payment details or Apple ID.</p>
@@ -62,13 +63,13 @@ const updated = 'December 22, 2026';
             <p>Fenêtre does not knowingly collect personal information from anyone, including children.</p>
 
             <h2>Your rights</h2>
-            <p>Because diagnostics are anonymous and not linked to you, we usually cannot single out your data. You can stop sending it at any time in Settings. For any question or request about your privacy, including under the GDPR or Canadian privacy law, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+            <p>Because diagnostics are anonymous and not linked to you, we usually cannot single out your data. You can stop sending it at any time in Settings. For any question or request about your privacy, including under the GDPR or Canadian privacy law, write to <Email />.</p>
 
             <h2>Changes</h2>
             <p>If this policy changes, the new version will be posted here with a new date. If a change affects what Fenêtre sends, the app will ask you again.</p>
 
             <h2>Contact</h2>
-            <p>Fenêtre is made by {SITE.author}, Ontario, Canada. <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+            <p>Fenêtre is made by {SITE.author}, Ontario, Canada. <Email /></p>
         </div>
     </article>
 </Base>

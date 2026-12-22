@@ -1,0 +1,18 @@
+---
+// The address never appears whole in the HTML, so simple scrapers looking for "@" or "mailto:" miss
+// it. A script assembles the link in the browser; without JavaScript it reads "hello [at] getfenet [dot] re".
+import { SITE } from '../data/site.js';
+
+const [user, domain] = SITE.email.split('@');
+const [name, tld] = [domain.slice(0, domain.lastIndexOf('.')), domain.slice(domain.lastIndexOf('.') + 1)];
+---
+<a class="email" data-u={[...user].reverse().join('')} data-d={[...domain].reverse().join('')}>{user} [at] {name} [dot] {tld}</a>
+
+<script>
+    document.querySelectorAll('a.email[data-u]').forEach((link) => {
+        const flip = (s) => [...s].reverse().join('');
+        const address = `${flip(link.dataset.u)}\u0040${flip(link.dataset.d)}`;
+        link.href = `mail${'to'}:${address}`;
+        link.textContent = address;
+    });
+</script>

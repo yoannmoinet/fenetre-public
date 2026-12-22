@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../data/site.js';
+import Email from './Email.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -12,7 +13,7 @@ const year = new Date().getFullYear();
             <a href="/compare/">Lite vs Pro</a>
             <a href="/changelog/">Changelog</a>
             <a href="/privacy/">Privacy</a>
-            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            <Email />
         </nav>
     </div>
     <div class="wrap legal">
