@@ -94,29 +94,6 @@ if (location.hostname !== 'localhost' && location.protocol !== 'https:') {
   location.href = 'https:' + window.location.href.substring(window.location.protocol.length);
 }
 
-var $btnBuy = document.querySelectorAll('.buy');
-var $btnTry = document.querySelectorAll('.try');
-
-$btnBuy.forEach(function (bt) {
-  bt.addEventListener('click', function () {
-    fbq('track', 'InitiateCheckout');
-    gtag('event', 'view_item', {
-      'event_category': 'GoToAppStore',
-      'event_label': 'Pro'
-    });
-  });
-});
-
-$btnTry.forEach(function (bt) {
-  bt.addEventListener('click', function () {
-    fbq('track', 'Lead');
-    gtag('event', 'generate_lead', {
-      'event_category': 'GoToAppStore',
-      'event_label': 'Lite'
-    });
-  });
-});
-
 document.querySelectorAll('.menu .item.mail a').forEach(function (el) {
   el.href = 'mailto:support@fenêt.re';
 });
@@ -2651,4 +2628,3 @@ document.addEventListener('DOMContentLoaded', function () {
 
 /***/ })
 /******/ ]);
-//# sourceMappingURL=script.js.map
