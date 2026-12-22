@@ -13,7 +13,9 @@ const HEADER = 68;
 
 const LAYOUTS = {
     wide: { w: 1200, h: 720, editor: [40, 48, 820, 640], browser: [200, 62, 880, 600], fen: [300, 330, 560, 315] },
-    narrow: { w: 620, h: 760, editor: [16, 44, 588, 700], browser: [30, 54, 560, 470], fen: [60, 420, 500, 281] }
+    narrow: { w: 620, h: 760, editor: [16, 44, 588, 700], browser: [30, 54, 560, 470], fen: [60, 420, 500, 281] },
+    // Short phones: a landscape-ish desktop leaves room for the text below.
+    short: { w: 620, h: 540, editor: [16, 44, 588, 480], browser: [30, 54, 560, 400], fen: [60, 230, 500, 281] }
 };
 
 export const initStory = (root) => {
@@ -95,7 +97,7 @@ export const initStory = (root) => {
     };
 
     const layout = () => {
-        const next = stage.clientWidth < 560 ? LAYOUTS.narrow : LAYOUTS.wide;
+        const next = stage.clientWidth >= 560 ? LAYOUTS.wide : window.innerHeight < 760 ? LAYOUTS.short : LAYOUTS.narrow;
         const changed = next !== L || !geo;
         L = next;
         scale = stage.clientWidth / L.w;
@@ -267,6 +269,9 @@ export const initStory = (root) => {
         $('[data-progress]').style.width = `${(quests.size / questCount) * 100}%`;
         if (quests.size === questCount) {
             $('[data-done]').hidden = false;
+            root.classList.add('quests-finished');
+            $('[data-continue]').classList.add('finished');
+            $('[data-continue-label]').textContent = 'Keep scrolling to discover even more';
             if (!reduceMotion) confetti();
         }
     };
@@ -590,6 +595,12 @@ export const initStory = (root) => {
         setContent(c.dataset.content);
         if (closed) reopen();
     }));
+
+    // The continue link jumps past the pinned story, wherever the visitor is in it.
+    $('[data-continue]').addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: window.scrollY + root.getBoundingClientRect().bottom - HEADER, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
 
     $('[data-reset]').addEventListener('click', () => {
         enterStory();
