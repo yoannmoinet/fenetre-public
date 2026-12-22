@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.0.0 (Unreleased)
+## 2.0.0 (Unreleased)
 
-Fenêtre 1.0 is a complete rebuild for current Macs. It keeps what Fenêtre is for, floating any URL, video, image, or document above your other windows, and modernizes everything around it.
+Fenêtre 2 is a complete rebuild for current Macs. It keeps what Fenêtre is for, floating any URL, video, image, or document above your other windows, and modernizes everything around it.
 
 ### New
 
