@@ -80,7 +80,6 @@ const totalLen = STEPS.reduce((n, s) => n + s.len, 0);
                                         <button type="button" class="drop-chip" data-content="web">A web page</button>
                                     </div>
                                     <p class="quests-done" data-done hidden><b>Look at you, multitasking like a pro.</b> There is more where that came from.</p>
-                                    <a class="continue" href="#watch" data-continue><span data-continue-label>Or, continue scrolling to discover even more</span><span class="continue-arrow" aria-hidden="true"></span></a>
                                 </div>
                             )}
                         </div>
@@ -200,12 +199,15 @@ npm run dev
                 </div>
             </div>
         </div>
+        <div class="story-cta">
+            <a class="continue" href="#watch" data-continue><span data-continue-label>Or, continue scrolling to discover even more</span><span class="continue-arrow" aria-hidden="true"></span></a>
+        </div>
     </div>
 </section>
 
 <style is:global>
     .story { position: relative; height: calc(var(--story-len) * 100svh); }
-    .story-pin { position: sticky; top: 68px; height: calc(100svh - 68px); display: flex; align-items: center; overflow: hidden; }
+    .story-pin { position: sticky; top: 68px; height: calc(100svh - 68px); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
     .story-grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; align-items: center; width: min(1320px, 100% - 48px); }
     .story-text { position: relative; min-height: 420px; display: flex; flex-direction: column; justify-content: center; }
     .rail { list-style: none; margin: 0 0 26px; padding: 0; display: flex; gap: 8px; }
@@ -213,8 +215,9 @@ npm run dev
     .rail button.on { background: var(--coral); width: 40px; }
     .rail button.past { background: rgba(234, 88, 93, 0.45); }
     .steps { position: relative; min-height: 360px; }
-    .step { position: absolute; inset: 0 0 auto; opacity: 0; transform: translateY(24px); transition: opacity 350ms ease, transform 350ms ease; pointer-events: none; }
-    .step.on { opacity: 1; transform: none; pointer-events: auto; }
+    .step { position: absolute; inset: 0 0 auto; opacity: 0; transform: translateY(24px); visibility: hidden; transition: opacity 350ms ease, transform 350ms ease, visibility 0s 350ms; pointer-events: none; }
+    .step-play { position: relative; }
+    .step.on { visibility: visible; transition-delay: 0s; opacity: 1; transform: none; pointer-events: auto; }
     .step-num { font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--coral); display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
     .pro { font-size: 11px; letter-spacing: 0.06em; color: #fff; background: var(--gradient); padding: 3px 8px; border-radius: 6px; }
     .step h3 { font-size: clamp(32px, 3.4vw, 46px); margin-bottom: 16px; }
@@ -336,15 +339,20 @@ npm run dev
     .flying-chip { position: fixed; z-index: 200; pointer-events: none; font: 600 14px var(--font); background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 12px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3); white-space: nowrap; }
     .quests-done { margin-top: 16px; padding: 12px 14px; border-radius: 14px; background: var(--paper-2); font-size: 15.5px; }
     .quests-finished .drops { display: none; }
-    .continue { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; font-weight: 700; font-size: 15px; color: var(--ink-3); text-decoration: none; transition: color 150ms; }
-    .continue:hover, .continue:focus-visible { color: var(--ink); }
-    .continue-arrow { width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); animation: cue 1.4s ease-in-out infinite; }
-    .continue.finished { color: #fff; background: var(--ink); padding: 12px 18px; border-radius: 12px; font-size: 16px; box-shadow: 0 12px 30px rgba(23, 21, 58, 0.25); }
-    .continue.finished:hover { color: #fff; transform: translateY(-2px); }
+    /* Centered under the demo, always in the layout so nothing jumps; shown only in the playground. */
+    .story-cta { margin-top: 26px; display: flex; justify-content: center; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 300ms, transform 300ms, visibility 0s 300ms; }
+    .playing .story-cta { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+    .continue { display: inline-flex; align-items: center; gap: 14px; padding: 15px 26px; border-radius: 999px; font-weight: 800; font-size: 18px; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; background: var(--card); box-shadow: 0 14px 34px rgba(38, 34, 97, 0.16), inset 0 0 0 2px var(--ink); transition: transform 150ms, box-shadow 150ms, background 300ms, color 300ms; }
+    .continue:hover, .continue:focus-visible { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(38, 34, 97, 0.22), inset 0 0 0 2px var(--ink); }
+    .continue-arrow { width: 10px; height: 10px; border-right: 3px solid var(--coral); border-bottom: 3px solid var(--coral); transform: translateY(-3px) rotate(45deg); animation: cue 1.4s ease-in-out infinite; }
+    .continue.finished { color: #fff; background: var(--gradient); box-shadow: 0 16px 40px rgba(176, 84, 134, 0.4); animation: cta-glow 2.2s ease-in-out infinite; }
+    .continue.finished:hover { box-shadow: 0 20px 48px rgba(176, 84, 134, 0.5); }
+    .continue.finished .continue-arrow { border-color: #fff; }
+    @keyframes cta-glow { 50% { box-shadow: 0 16px 40px rgba(176, 84, 134, 0.4), 0 0 0 8px rgba(234, 88, 93, 0.16); } }
     .confetti { position: fixed; z-index: 300; width: 10px; height: 10px; pointer-events: none; border-radius: 2px; }
 
     @media (max-width: 960px) {
-        .story-pin { align-items: flex-start; padding-top: 12px; }
+        .story-pin { justify-content: flex-start; padding-top: 12px; }
         .story-grid { grid-template-columns: 1fr; gap: 14px; }
         .story-stage { order: -1; }
         .story-text { min-height: 0; }
@@ -359,14 +367,14 @@ npm run dev
         .quests li.next::before { content: 'Next:'; font-weight: 800; color: var(--coral); margin-right: -4px; }
         .quests ol { gap: 6px; }
         .drops { margin-top: 10px; }
-        .continue { margin-top: 10px; }
         .drops-label { display: none; }
         .drops { gap: 6px; }
         .drop-chip { font-size: 13px; padding: 6px 10px; }
         .quests-count { margin-bottom: 8px; }
         .quests-finished .quests ol { display: none; }
+        .story-cta { margin-top: 12px; }
+        .continue { font-size: 15px; padding: 12px 18px; gap: 10px; }
         .quests-done { margin-top: 8px; padding: 10px 12px; font-size: 14.5px; }
-        .continue.finished { padding: 10px 16px; font-size: 15px; }
         .stage-foot { margin-top: 8px; }
     }
     @media (min-width: 961px) and (max-height: 820px) {
@@ -377,15 +385,16 @@ npm run dev
         .quests li { font-size: 15px; }
         .drops { margin-top: 12px; }
         .drops-label { display: none; }
-        .continue { margin-top: 12px; }
     }
     @media (max-width: 960px) and (max-height: 760px) {
         .steps { min-height: 190px; }
         .step-body { font-size: 15px; }
         .step h3 { font-size: 23px; }
         .rail { margin-bottom: 6px; }
+        .steps { min-height: 0; }
+        .quests-count, .drops { display: none; }
+        .progress { margin-bottom: 10px; }
         .quests-done { font-size: 13.5px; padding: 8px 10px; }
-        .continue.finished { padding: 9px 14px; margin-top: 8px; }
     }
     @media (max-width: 600px) { .hide-narrow { display: none; } }
     @media (prefers-reduced-motion: reduce) { .lake { animation: none; } .step { transition: none; } }

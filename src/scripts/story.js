@@ -97,7 +97,7 @@ export const initStory = (root) => {
     };
 
     const layout = () => {
-        const next = stage.clientWidth >= 560 ? LAYOUTS.wide : window.innerHeight < 760 ? LAYOUTS.short : LAYOUTS.narrow;
+        const next = stage.clientWidth >= 560 ? LAYOUTS.wide : window.innerHeight < 900 ? LAYOUTS.short : LAYOUTS.narrow;
         const changed = next !== L || !geo;
         L = next;
         scale = stage.clientWidth / L.w;
