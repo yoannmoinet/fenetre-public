@@ -122,6 +122,7 @@ const totalLen = STEPS.reduce((n, s) => n + s.len, 0);
                         <div class="url-chip" data-chip aria-hidden="true">🔗 tutorials.example/trail-map</div>
 
                         <div class="fen" data-fen data-theme="dark" data-content="video" tabindex="-1" role="group" aria-label="Fenêtre window. Drag to move, or use the arrow keys.">
+                            <div class="fen-shadow" data-shadow aria-hidden="true"><i></i></div>
                             <div class="fen-layer" data-layer>
                                 <div class="content content-video show" data-pane="video"><div class="lake"></div></div>
                                 <div class="content content-doc" data-pane="doc">
@@ -263,6 +264,7 @@ npm run dev
     .code .k { color: #f07ab4; } .code .s { color: #f5c26b; } .code .c { color: #6f7590; font-style: italic; } .code .f { color: #6fb7ff; } .code .n { color: #a8e07c; } .code .p { color: #c79bff; }
     .code [data-target].selected { background: #3d5a8a; color: #fff; border-radius: 2px; }
 
+    .keys, .url-chip, .cursor, .ripple { pointer-events: none; }
     .keys { position: absolute; left: 50%; top: 90px; transform: translateX(-50%); display: flex; gap: 12px; z-index: 35; opacity: 0; }
     .keys kbd { font: 700 30px -apple-system, system-ui, sans-serif; color: #fff; background: rgba(20, 18, 50, 0.85); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.18); border-radius: 14px; padding: 10px 18px; min-width: 64px; text-align: center; }
     .url-chip { position: absolute; left: 0; top: 0; z-index: 36; background: #fff; color: #3a3850; font: 15px -apple-system, system-ui, sans-serif; padding: 8px 14px; border-radius: 10px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); white-space: nowrap; display: none; transform-origin: 0 0; }
@@ -272,7 +274,10 @@ npm run dev
     .fen { position: absolute; z-index: 20; outline: none; touch-action: none; }
     .playing .fen { cursor: grab; }
     .fen.dragging { cursor: grabbing; }
-    .fen::before { content: ''; position: absolute; inset: 0; border-radius: 10px; box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.14); opacity: var(--shadow-o, 1); pointer-events: none; }
+    /* The shadow box is larger than the window so the click-through mask can cut the hole out of the
+       shadow and the 1px ring too, without clipping the shadow outside the window. */
+    .fen-shadow { position: absolute; inset: -90px; pointer-events: none; opacity: var(--shadow-o, 1); }
+    .fen-shadow i { position: absolute; inset: 90px; border-radius: 10px; box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.14); }
     .fen:focus-visible::after { content: ''; position: absolute; inset: -4px; border-radius: 13px; box-shadow: 0 0 0 3px #a99cff; pointer-events: none; }
     .fen.gone { display: none; }
     .fen.clicked-through { pointer-events: none; }

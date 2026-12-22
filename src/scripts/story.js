@@ -123,11 +123,16 @@ export const initStory = (root) => {
         slider.value = String(value);
         slider.style.setProperty('--range-pct', `${((value - 0.1) / 0.9) * 100}%`);
     };
+    const shadow = $('[data-shadow]');
+    const SHADOW_PAD = 90;
+    const setMask = (el, m) => { el.style.webkitMaskImage = m; el.style.maskImage = m; };
+    const hole = (x, y) => `radial-gradient(110px at ${x}px ${y}px, transparent 0, transparent 99%, #000 100%)`;
     const setHole = (p) => {
-        if (!p) { layer.style.webkitMaskImage = ''; layer.style.maskImage = ''; return; }
-        const m = `radial-gradient(110px at ${p.x - rect.x}px ${p.y - rect.y}px, transparent 0, transparent 99%, #000 100%)`;
-        layer.style.webkitMaskImage = m;
-        layer.style.maskImage = m;
+        if (!p) { setMask(layer, ''); setMask(shadow, ''); return; }
+        const x = p.x - rect.x;
+        const y = p.y - rect.y;
+        setMask(layer, hole(x, y));
+        setMask(shadow, hole(x + SHADOW_PAD, y + SHADOW_PAD));
     };
     const setBrowser = (front) => {
         browser.style.display = front ? 'flex' : 'none';
