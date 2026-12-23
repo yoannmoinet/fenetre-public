@@ -31,7 +31,7 @@ const rows = COMPARE.flatMap((g) => g.rows).length;
                 <p class="fine">For {SITE.minMacOS} and later. Apple silicon and Intel.</p>
             </div>
             <div class="hero-art" aria-hidden="true">
-                <div class="float f1"><img src="/media/icon-256.png" alt="" width="180" height="180"></div>
+                <div class="float f1"><img src="/media/icon-512.png" alt="" width="224" height="224"></div>
                 <div class="sticker s1">always on top</div>
                 <div class="sticker s2">⌥⇧C</div>
                 <div class="sticker s3">see-through</div>
@@ -141,7 +141,7 @@ const rows = COMPARE.flatMap((g) => g.rows).length;
     .fine { margin-top: 18px; font-size: 15px; color: var(--ink-3); }
     .hero-art { position: relative; height: 380px; }
     .float { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-6deg); animation: bob 6s ease-in-out infinite; }
-    .float img { border-radius: 40px; box-shadow: 0 40px 90px rgba(38, 34, 97, 0.3); }
+    .float img { width: 224px; height: 224px; max-width: none; filter: drop-shadow(0 30px 45px rgba(38, 34, 97, 0.28)); }
     @keyframes bob { 50% { transform: translate(-50%, -56%) rotate(-2deg); } }
     .sticker { position: absolute; font-weight: 800; font-size: 18px; padding: 10px 16px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); animation: bob2 7s ease-in-out infinite; }
     .s1 { left: 0; top: 40px; transform: rotate(-8deg); color: var(--coral); }
