@@ -310,6 +310,8 @@ export const initStory = (root) => {
     let hoverLock = false;
     const setHover = (on) => {
         if (!playing) return;
+        // Refocusing the page must not bring the pill back over a click-through window.
+        if (on && clickThrough) return;
         fen.classList.toggle('hover', on);
         if (on) complete('controls');
         else closeMenus();
@@ -501,18 +503,31 @@ export const initStory = (root) => {
             setClickThrough(!clickThrough);
         }
     });
-    $('[data-code]').addEventListener('click', (e) => {
-        if (!playing) return;
-        const line = e.target.closest('.line');
-        if (!line) return;
-        root.querySelectorAll('.line.active').forEach((l) => l.classList.remove('active'));
-        line.classList.add('active');
-        const p = toLocal(e);
-        const inside = p.x >= rect.x && p.x <= rect.x + rect.w && p.y >= rect.y && p.y <= rect.y + rect.h;
-        if (clickThrough && inside && !closed) {
-            complete('through');
-            toast(`Clicked line ${line.dataset.line}, right through the window`);
+    // Anything behind the window counts as clicked through: code, sidebar, title bar or desktop. This uses
+    // press and release rather than click, whose target is lost when the pointer slips to the next line.
+    let press = null;
+    screen.addEventListener('dragstart', (e) => e.preventDefault());
+    screen.addEventListener('pointerdown', (e) => {
+        press = playing && e.button === 0 && !e.target.closest('[data-fen], [data-tray]') ? toLocal(e) : null;
+    });
+    screen.addEventListener('pointercancel', () => { press = null; });
+    screen.addEventListener('pointerup', (e) => {
+        const p = press;
+        press = null;
+        if (!playing || !p) return;
+        const hit = document.elementFromPoint(e.clientX, e.clientY);
+        const line = hit && hit.closest('.line');
+        if (line) {
+            root.querySelectorAll('.line.active').forEach((l) => l.classList.remove('active'));
+            line.classList.add('active');
         }
+        if (!clickThrough || closed) return;
+        const inside = p.x >= rect.x && p.x <= rect.x + rect.w && p.y >= rect.y && p.y <= rect.y + rect.h;
+        if (inside) {
+            complete('through');
+            const what = line ? `line ${line.dataset.line}` : hit && hit.closest('[data-editor]') ? 'the editor' : 'the desktop';
+            toast(`Clicked ${what}, right through the window`);
+        } else if (!quests.has('through')) toast('Almost! Click inside the Fenêtre window');
     });
     tray.addEventListener('click', () => {
         if (!playing) return;
