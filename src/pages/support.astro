@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site.js';
+import Email from '../components/Email.astro';
+---
+<Base title="Support" description="Get help with Fenêtre and Fenêtre Lite for Mac: contact details and answers to common questions.">
+    <article class="page prose">
+        <div class="wrap narrow">
+            <p class="eyebrow">Support</p>
+            <h1>Need a hand?</h1>
+            <div class="contact">
+                <h2>Write to us</h2>
+                <p>Questions, bugs and ideas are all welcome: <Email /></p>
+                <p>If something is not working, please include:</p>
+                <ul>
+                    <li>whether you use Fenêtre or Fenêtre Lite, and its version (menu bar icon › About)</li>
+                    <li>your macOS version (Apple menu › About This Mac)</li>
+                    <li>what you did, what happened, and the link or type of file you opened</li>
+                </ul>
+            </div>
+
+            <h2>Common questions</h2>
+            <p class="scope">These answers are for Fenêtre 2. Using an older version? Write to us and we will help.</p>
+
+            <h3>I opened Fenêtre, but nothing happened</h3>
+            <p>Fenêtre lives in the menu bar, at the top right of your screen. Look for the diamond icon. No window opens until you give it something to show.</p>
+
+            <h3>How do I open a video, a page or a document?</h3>
+            <p>Drag a link or a file onto the menu bar icon. You can also select a link or a file in any app, right-click, then choose Services › Open in Fenêtre.</p>
+
+            <h3>I can’t click my window anymore</h3>
+            <p>Click-through is on, so your clicks go to the app behind it. Press <kbd>⌥⇧C</kbd>, or choose Click-through from the menu bar icon, to turn it off. Click-through is a Pro feature.</p>
+
+            <h3>My window disappeared</h3>
+            <p>It is probably hidden. Click the menu bar icon and choose Show all.</p>
+
+            <h3>Netflix, Prime Video or Hulu won’t play</h3>
+            <p>These services protect their videos with a system Fenêtre does not support, so they only play in a web browser or in their own app.</p>
+
+            <h3>A keyboard shortcut does nothing</h3>
+            <p>Another app may already be using it. In Fenêtre, open Settings and choose a different shortcut. Keyboard shortcuts are a Pro feature.</p>
+
+            <h3>How do I turn off error reports or usage statistics?</h3>
+            <p>Open Settings › Privacy. The change applies immediately. Our <a href="/privacy/">privacy policy</a> explains what each option sends.</p>
+
+            <h3>Which Macs are supported?</h3>
+            <p>Fenêtre 2 needs {SITE.minMacOS} or later, on an Apple silicon or Intel Mac.</p>
+
+            <h3>How do I move from Lite to Pro?</h3>
+            <p>They are two separate apps. Get Fenêtre from the Mac App Store, then delete Fenêtre Lite if you no longer need it. Your Lite settings do not carry over.</p>
+
+            <h3>How do I get a refund?</h3>
+            <p>Apple handles all payments and refunds. Request one at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
+        </div>
+    </article>
+</Base>
+
+<style>
+    .page { padding: 80px 0 40px; }
+    .narrow { width: min(760px, 100% - 48px); }
+    .prose h1 { font-size: clamp(40px, 6vw, 64px); margin: 14px 0 18px; }
+    .prose h2 { font-size: 28px; margin: 48px 0 14px; }
+    .prose h3 { font-size: 20px; margin: 28px 0 8px; }
+    .prose p, .prose li { color: var(--ink-2); }
+    .prose p + p { margin-top: 12px; }
+    .prose ul { padding-left: 22px; margin: 12px 0 0; display: grid; gap: 8px; }
+    .prose a, .prose :global(a.email) { color: var(--blue); font-weight: 600; text-decoration-color: rgba(38, 34, 97, 0.3); text-underline-offset: 3px; }
+    .prose .scope { color: var(--ink-3); font-size: 16px; }
+    .contact { margin-top: 34px; background: var(--card); border-radius: var(--radius); padding: 28px 32px; box-shadow: var(--shadow); }
+    .contact h2 { margin-top: 0; font-size: 22px; }
+</style>

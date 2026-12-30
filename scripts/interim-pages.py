@@ -1,13 +1,13 @@
-# Builds standalone copies of the Astro privacy and changelog pages for the old site on master,
+# Builds standalone copies of the Astro privacy, changelog and support pages for the old site on master,
 # until the redesign is deployed. Delete this script once the Astro site is live.
 # Usage: yarn build && git worktree add /tmp/fp-master master && python3 scripts/interim-pages.py dist /tmp/fp-master
 import os, re, shutil, sys
 
 dist, dst = sys.argv[1], sys.argv[2]
 src_public = os.path.join(os.path.dirname(os.path.abspath(dist)), 'public')
-LIVE = {'/privacy/', '/changelog/'}
+LIVE = {'/privacy/', '/changelog/', '/support/'}
 
-for page in ['privacy', 'changelog']:
+for page in ['privacy', 'changelog', 'support']:
     h = open(f'{dist}/{page}/index.html').read()
     # Jekyll (legacy Pages build) skips folders starting with "_", so inline Astro's CSS.
     for href in re.findall(r'<link rel="stylesheet" href="(/_astro/[^"]+\.css)">', h):
