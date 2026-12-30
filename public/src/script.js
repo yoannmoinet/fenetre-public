@@ -94,10 +94,6 @@ if (location.hostname !== 'localhost' && location.protocol !== 'https:') {
   location.href = 'https:' + window.location.href.substring(window.location.protocol.length);
 }
 
-document.querySelectorAll('.menu .item.mail a').forEach(function (el) {
-  el.href = 'mailto:support@fenêt.re';
-});
-
 var createSource = function createSource(src, type) {
   var source = document.createElement('SOURCE');
   source.src = src;
