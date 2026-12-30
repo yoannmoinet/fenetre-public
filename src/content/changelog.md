@@ -6,10 +6,11 @@ Fenêtre 2 is a complete rebuild for current Macs. It keeps what Fenêtre is for
 
 ### New
 
-* A floating control bar, the pill, replaces the old toolbar. It slides in from the top edge of a window and hides itself when you leave.
+* A floating control bar, the pill, replaces the old toolbar. It appears when your pointer enters a window, comes back at the top edge, and hides itself when you leave.
 * Pro: choose which actions sit in the pill and which go in its menu, by drag and drop in Settings.
 * A short guided tour introduces the pill the first time you open a window.
 * Menu bar tips show how to drop files on the Fenêtre icon and, in Pro, how to open a copied link with a shortcut.
+* Right-click any window for its actions, and to copy links, text, and images.
 * Light, dark, and system appearance.
 * Redesigned Settings window.
 * Open files from Finder with Open With, and open selected links, text, or files from any app with the Open in Fenêtre service.
