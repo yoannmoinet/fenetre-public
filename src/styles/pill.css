@@ -2,7 +2,8 @@
 .fen [data-theme], .fen[data-theme="dark"] { --pill-bg: rgba(30, 30, 30, 0.5); --pill-border: rgba(255, 255, 255, 0.1); --pill-divider: rgba(255, 255, 255, 0.15); --pill-text: rgba(255, 255, 255, 0.5); --pill-icon: rgba(255, 255, 255, 0.8); --pill-icon-hover: #fff; --pill-dropdown-text: rgba(255, 255, 255, 0.85); --pill-dropdown-hover: rgba(255, 255, 255, 0.1); }
 .pill-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; pointer-events: none; visibility: hidden; transform: translateY(-100%); transition: visibility 0s linear 150ms, transform 150ms ease-out; }
 .fen.hover .pill-bar { visibility: visible; transform: translateY(0); transition-delay: 0s; }
-.pill { margin-top: 6px; height: 30px; max-width: calc(100% - 24px); background: var(--pill-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 15px; border: 1px solid var(--pill-border); display: flex; align-items: center; padding: 0 16px; gap: 12px; pointer-events: auto; overflow: hidden; }
+.pill-anchor { position: relative; margin-top: 6px; max-width: calc(100% - 24px); }
+.pill { height: 30px; max-width: 100%; background: var(--pill-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 15px; border: 1px solid var(--pill-border); display: flex; align-items: center; padding: 0 16px; gap: 12px; pointer-events: auto; overflow: hidden; }
 .pill button { font: inherit; background: none; border: 0; padding: 0; }
 .pill .action { cursor: pointer; color: var(--pill-icon); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: color 150ms; height: 100%; }
 .pill .action:hover { color: var(--pill-icon-hover); }
@@ -31,7 +32,7 @@
 .pill-opacity-slider { width: 80px; -webkit-appearance: none; appearance: none; height: 8px; border-radius: 4px; outline: none; cursor: pointer; --range-pct: 100%; background: linear-gradient(to right, #ea585d var(--range-pct), #262261 var(--range-pct)); }
 .pill-opacity-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; background: #f19a9d; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50%; cursor: pointer; }
 .pill-opacity-slider::-moz-range-thumb { width: 16px; height: 16px; background: #f19a9d; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50%; cursor: pointer; }
-.pill-dropdown { margin-top: 4px; background: var(--pill-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 8px; border: 1px solid var(--pill-border); display: none; flex-direction: column; padding: 4px 0; pointer-events: auto; min-width: 170px; align-self: flex-end; margin-right: 16px; }
+.pill-dropdown { position: absolute; top: calc(100% + 4px); right: 0; background: var(--pill-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 8px; border: 1px solid var(--pill-border); display: none; flex-direction: column; padding: 4px 0; pointer-events: auto; min-width: 170px; }
 .pill-dropdown.show { display: flex; }
 .pill-dropdown-item { display: flex; align-items: center; gap: 8px; padding: 6px 12px; font: 12px -apple-system, system-ui, sans-serif; color: var(--pill-dropdown-text); cursor: pointer; background: none; border: 0; text-align: left; }
 .pill-dropdown-item:hover, .pill-dropdown-item:focus-visible { background: var(--pill-dropdown-hover); outline: none; }
